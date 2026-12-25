@@ -8,81 +8,99 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1719'/%3E%3Cpath d='M8 13h16l-1.5 12h-13zM12 13a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Tenor+Sans&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1b1719;--c:#f2ae8c}
+@property --wall{syntax:"<color>";inherits:true;initial-value:#efeeec}
+@property --floor{syntax:"<color>";inherits:true;initial-value:#dddbd7}
+:root{color-scheme:light;--ink:#161616;--soft:#5c5a57;--line:rgb(22 22 22/.2);--title:"Tenor Sans","Golos Text",Arial,sans-serif;--side:max(3.2vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--c);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,Arial,sans-serif;transition:background-color .5s;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.page{min-height:max(100dvh,620px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:0 max(4vw,16px)}
-header{display:flex;justify-content:space-between;align-items:center;min-height:64px;font-weight:700}
-h1{margin:0;text-align:center;font-weight:900;font-size:clamp(44px,11vw,150px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
-#stage{position:relative;margin:clamp(14px,3vh,32px) calc(-1*max(4vw,16px)) 0;min-height:280px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+body{color:var(--ink);font:15px/1.5 "Golos Text",system-ui,Arial,sans-serif;overflow-x:clip;background:#efeeec}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.page{min-height:max(100dvh,600px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;transition:--wall .8s,--floor .8s;
+  background:radial-gradient(60% 46% at 50% 40%,rgb(255 255 255/.85),transparent),linear-gradient(var(--wall) 0 52%,var(--floor) 74%,var(--wall))}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--side);min-height:76px}
+header b{font:400 clamp(17px,1.7vw,23px)/1 var(--title);letter-spacing:.16em;text-transform:uppercase}
+header span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#stage{position:relative;min-height:300px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #stage.drag{cursor:grabbing}
-.card{position:absolute;left:50%;top:50%;height:min(92%,520px);aspect-ratio:1;max-width:72vw;max-height:72vw;margin:0;padding:0;border:0;border-radius:28px;background:#fff;overflow:hidden;will-change:transform}
-.card img{width:100%;height:100%;object-fit:contain;padding:9%;display:block;pointer-events:none}
-.info{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;max-width:760px;width:100%;margin:18px auto 0;text-align:center}
-.info h2{margin:0 0 12px;font-size:clamp(20px,2.4vw,28px);line-height:1.15;min-height:1.15em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
-.btn:hover{background:#40373b}
-.arr{width:52px;height:52px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
-.arr:hover{background:var(--ink);color:#fff}
-.arr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-footer{font-size:13px;line-height:1.4;text-align:center;max-width:900px;margin:18px auto 14px}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--p);color:var(--ink)}
-dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(24px)}}
-.view{min-height:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:auto;padding:76px max(4vw,16px) 32px}
-.close{position:fixed;z-index:2;top:12px;right:max(3vw,14px)}
-.frame{position:relative}
-#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;background:#fff}
+.card{position:absolute;left:50%;bottom:7%;width:min(48vw,56vh,600px);aspect-ratio:1.08;transform-origin:50% 100%;mix-blend-mode:multiply;will-change:transform}
+.card img{position:relative;mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
+.card::before{content:"";position:absolute;left:17%;right:17%;bottom:-4%;height:10%;background:radial-gradient(50% 50%,rgb(40 36 32/.3),transparent)}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(18px,3vw,44px);align-items:end;padding:0 var(--side) 24px}
+.info p{margin:0 0 6px;color:var(--soft)}
+h1{margin:0;font:400 clamp(34px,4.6vw,72px)/1.04 var(--title);letter-spacing:-.015em;text-wrap:balance}
+.swap{animation:rise .6s cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+@media(hover:hover){.btn:hover{background:#45423f}}
+.arrs{display:flex;gap:8px}
+.arr{width:56px;height:56px;border:1px solid var(--ink);display:grid;place-items:center;transition:background-color .2s,color .2s}
+@media(hover:hover){.arr:hover{background:var(--ink);color:#fff}}
+.arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.foot{padding:0 var(--side) 14px}
+#dots{display:flex;border-top:1px solid var(--line)}
+#dots button{flex:1;height:26px;margin-top:-13px;position:relative}
+#dots button::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .5s}
+#dots button[aria-current=true]::after{transform:none}
+.foot p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--soft)}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:var(--ink)}
+dialog[open]{animation:fade .35s}@keyframes fade{from{opacity:0}}
+.view{min-height:100%;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
+.frame{position:sticky;top:0;height:100dvh;min-height:480px;background:radial-gradient(60% 55% at 50% 45%,rgb(255 255 255/.8),transparent),linear-gradient(var(--wall),var(--floor))}
+#track{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #track::-webkit-scrollbar{display:none}
-#track img{flex:0 0 100%;width:100%;height:min(66vh,620px);object-fit:contain;padding:5%;scroll-snap-align:center;scroll-snap-stop:always}
-.frame .arr{position:absolute;top:50%;margin-top:-26px;background:#f1ecee}.frame .arr:hover{background:var(--ink)}
-#pp{left:14px}#pn{right:14px}
-#num{position:absolute;right:18px;top:16px;margin:0;padding:4px 12px;border-radius:14px;background:#f1ecee;font-size:14px;font-weight:500}
-#thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-#thumbs button{width:72px;height:72px;padding:5px;border:0;border-radius:14px;background:#fff;opacity:.65}
-#thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px var(--ink)}
+#track figure{flex:0 0 100%;margin:0;padding:8vh 8% 8vh 124px;scroll-snap-align:center;scroll-snap-stop:always;mix-blend-mode:multiply}
+#track img{width:100%;height:100%;object-fit:contain;display:block}
+dialog[open] #track{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes zoom{from{transform:scale(.93)}}
+#thumbs{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+#thumbs button{width:68px;height:68px;padding:6px;background:#fff;border:1px solid transparent}
+#thumbs button[aria-current=true]{border-color:var(--ink)}
 #thumbs img{width:100%;height:100%;object-fit:contain;display:block}
-.say p{margin:0 0 14px;font-size:18px}.say .b{font-weight:700;margin-bottom:6px}
-.say h2{margin:0 0 16px;font-size:clamp(30px,4vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
-.say ul{margin:0 0 26px;padding:0;list-style:none}.say li{padding:11px 0;border-top:1.5px solid rgb(27 23 25/.22);font-weight:500}
-.buy .btn{width:100%;min-height:60px;font-size:19px}.buy small{display:block;margin-top:10px;font-size:13px}
-@media(max-width:800px){
-  .page{grid-template-rows:auto auto 82vw auto auto;align-content:space-between}h1{font-size:13vw}#stage{margin-top:0}.info h2{min-height:2.3em;display:grid;align-items:end}
-  .view{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;padding:72px 16px 0}
-  #track img{height:min(46vh,92vw)}#thumbs{margin-top:10px;gap:8px;flex-wrap:nowrap}#thumbs button{width:auto;flex:0 1 60px;height:56px}
-  .say h2{margin-bottom:10px}.say p{font-size:16px;margin-bottom:10px}.say ul{margin-bottom:8px}.say li{padding:8px 0}
-  .buy{position:sticky;bottom:0;background:var(--p);padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+.nav{position:absolute;right:24px;bottom:24px;display:flex;align-items:center;gap:8px}
+#num{margin:0 12px 0 0;font-variant-numeric:tabular-nums}
+.say{display:flex;flex-direction:column;justify-content:center;padding:96px clamp(24px,4vw,72px) 40px}
+.say>p{margin:0 0 10px;color:var(--soft)}
+.say h2{margin:0 0 20px;font:400 clamp(32px,3.6vw,56px)/1.06 var(--title);letter-spacing:-.015em;text-wrap:balance}
+.say #dtext{font-size:17px;color:var(--ink);max-width:32em;margin-bottom:26px}
+.say ul{margin:0 0 34px;padding:0;list-style:none;border-bottom:1px solid var(--line)}.say li{padding:14px 0;border-top:1px solid var(--line)}
+.buy .btn{width:100%;min-height:62px;font-size:17px}.buy small{display:block;margin-top:12px;font-size:13px;color:var(--soft)}
+.close{position:fixed;z-index:2;top:20px;right:24px;background:#fff}
+@media(max-width:820px){
+  header{min-height:62px;grid-template-columns:1fr auto}header span:first-child{display:none}header b{font-size:16px}
+  .card{width:min(84vw,50vh);bottom:13%}
+  .info{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px;padding-bottom:22px}.info>div:first-child{grid-column:1/-1;min-height:104px}h1{font-size:36px}
+  .btn{min-height:52px}.arr{width:52px;height:52px}
+  .view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .frame{position:relative;height:56dvh;min-height:320px}#track figure{padding:56px 26px 84px}
+  #thumbs{left:18px;top:auto;bottom:16px;transform:none;display:flex;gap:6px}#thumbs button{width:44px;height:44px;padding:3px}
+  .nav{right:auto;left:18px;top:18px;bottom:auto}.nav .arr{display:none}
+  .close{top:12px;right:14px}
+  .say{justify-content:start;padding:22px 18px 0}.say h2{margin-bottom:10px;font-size:32px}.say #dtext{font-size:16px;margin-bottom:16px}.say li{padding:10px 0}.say ul{margin-bottom:12px}
+  .buy{position:sticky;bottom:0;background:#fff;margin-top:auto;padding:10px 0 max(14px,env(safe-area-inset-bottom))}.buy .btn{min-height:56px}.buy small{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page">
-  <header><span>Брендовые находки</span><span id="pos"></span></header>
-  <h1 id="brand" aria-live="polite">Calvin Klein</h1>
+<div class="page" id="page">
+  <header><span>Amazon США</span><b>Брендовые находки</b><span id="pos"></span></header>
   <div id="stage" role="group" aria-label="Карусель товаров"></div>
   <div class="info">
-    <button class="arr" id="prev" aria-label="Предыдущий товар"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div><h2 id="name"></h2><button class="btn" id="open">Смотреть фото</button></div>
-    <button class="arr" id="next" aria-label="Следующий товар"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div aria-live="polite"><p id="brand"></p><h1 id="name"></h1></div>
+    <button class="btn" id="open">Смотреть фото</button>
+    <div class="arrs"><button class="arr" id="prev" aria-label="Предыдущий товар"><svg viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button><button class="arr" id="next" aria-label="Следующий товар"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
   </div>
-  <footer>Партнёрские ссылки: с покупки мы получаем комиссию, цена для вас не меняется. As an Amazon Associate I earn from qualifying purchases. Независимый каталог, названия брендов принадлежат их владельцам.</footer>
+  <div class="foot"><div id="dots"></div>
+    <p>Партнёрские ссылки: с покупки мы получаем комиссию, цена для вас не меняется. As an Amazon Associate I earn from qualifying purchases. Названия брендов принадлежат их владельцам.</p></div>
 </div>
 
 <dialog id="dlg" aria-labelledby="dname">
-  <button class="arr close" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="arr close" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="view">
-    <div>
-      <div class="frame"><div id="track" tabindex="0" aria-label="Фотографии товара"></div><p id="num"></p>
-        <button class="arr" id="pp" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="arr" id="pn" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <div id="thumbs"></div>
-    </div>
-    <div class="say"><p class="b" id="dbrand"></p><h2 id="dname"></h2><p id="dtext"></p><ul id="dfacts"></ul>
+    <div class="frame"><div id="track" tabindex="0" aria-label="Фотографии товара"></div><div id="thumbs"></div>
+      <div class="nav"><p id="num"></p><button class="arr" id="pp" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button><button class="arr" id="pn" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div></div>
+    <div class="say"><p id="dbrand"></p><h2 id="dname"></h2><p id="dtext"></p><ul id="dfacts"></ul>
       <div class="buy"><a class="btn" id="buy" target="_blank" rel="sponsored noopener">Купить на Amazon</a><small>Цена, размеры и доставка указаны на странице Amazon.</small></div></div>
   </div>
 </dialog>
@@ -100,20 +118,25 @@ dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:tr
   const stage = $("stage");
   stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.brand + ", " + p.name)}: смотреть фото"><img src="${src(p.photos[0], 800)}" alt="" draggable="false"></button>`).join("");
   const cards = [...stage.children];
+  const GAP = .92;
+  const tint = (el, p) => { el.style.setProperty("--wall", p.wall); el.style.setProperty("--floor", p.floor); };
+  $("dots").innerHTML = PRODUCTS.map(p => `<button aria-label="${esc(p.brand + ", " + p.name)}"></button>`).join("");
   let pos = 0, goal = 0, speed = 0, busy = false, current = -1;
   const paint = () => {
     const w = cards[0].offsetWidth;
     cards.forEach((c, i) => {
-      const o = mod(i - pos + N / 2, N) - N / 2, a = Math.abs(o);
-      c.style.transform = `translate(-50%,-50%) perspective(1400px) translateX(${(o * 1.13 + Math.sign(o) * Math.max(0, a - 1) * .22) * w}px) translateZ(${-Math.min(a, 2) * 190}px) rotateY(${Math.max(-1.2, Math.min(1.2, -o)) * 34}deg)`;
+      const o = mod(i - pos + N / 2, N) - N / 2, a = Math.abs(o), side = Math.sign(o);
+      const x = side * (Math.min(a, 1) * GAP + Math.max(0, a - 1) * .7) * w;
+      c.style.transform = `translateX(-50%) translateX(${x}px) perspective(1400px) rotateY(${-side * Math.min(a, 1) * 24}deg) scale(${1 - .42 * Math.min(a, 1) - .08 * Math.max(0, a - 1)})`;
       c.style.zIndex = 100 - Math.round(a * 10);
       c.style.opacity = Math.max(0, Math.min(1, (N / 2 - a) * 2));
     });
     const now = mod(Math.round(pos), N);
     if (now !== current) {
       current = now; const p = PRODUCTS[now];
-      $("brand").textContent = p.brand; $("name").textContent = p.name; $("pos").textContent = `${now + 1} из ${N}`;
-      document.body.style.setProperty("--c", p.color);
+      $("brand").textContent = [p.brand, p.who].filter(Boolean).join(", "); $("name").textContent = p.name; $("pos").textContent = `${now + 1} / ${N}`;
+      for (const id of ["brand", "name"]) { const t = $(id); t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
+      tint($("page"), p); [...$("dots").children].forEach((d, k) => d.setAttribute("aria-current", k === now));
       cards.forEach((c, i) => c.tabIndex = i === now ? 0 : -1);
     }
   };
@@ -132,7 +155,7 @@ dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:tr
     if (!grab) return; const dx = e.clientX - grab.x;
     if (Math.abs(dx) > 7) { moved = true; stage.classList.add("drag"); }
     grab.v = e.clientX - grab.last; grab.last = e.clientX;
-    if (moved) to(grab.from - dx / (cards[0].offsetWidth * 1.13));
+    if (moved) to(grab.from - dx / (cards[0].offsetWidth * GAP));
   });
   const drop = () => { if (!grab) return; if (moved) { const flick = Math.abs(grab.v) > 6 ? -Math.sign(grab.v) * .35 : 0; to(Math.round(goal + flick)); } grab = null; stage.classList.remove("drag"); };
   addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
@@ -146,14 +169,17 @@ dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:tr
     $("num").textContent = `${shot + 1} / ${shots}`;
     [...$("thumbs").children].forEach((b, i) => b.setAttribute("aria-current", i === shot));
   };
-  const slide = (i, jump) => { shot = mod(i, shots); track.scrollTo({ left: shot * track.clientWidth, behavior: jump || calm ? "instant" : "smooth" }); mark(); };
+  let hold = 0;
+  const slide = (i, jump) => { jump ||= i < 0 || i >= shots; hold = Date.now() + (jump ? 150 : 900); shot = mod(i, shots); track.scrollTo({ left: shot * track.clientWidth, behavior: jump || calm ? "instant" : "smooth" }); mark(); };
+  const seek = i => { let d = mod(i - goal, N); if (d > N / 2) d -= N; to(Math.round(goal + d)); };
+  $("dots").onclick = e => { const b = e.target.closest("button"); if (b) seek([...$("dots").children].indexOf(b)); };
   const open = i => {
-    const p = PRODUCTS[i]; let d = mod(i - goal, N); if (d > N / 2) d -= N; to(Math.round(goal + d));
-    shots = p.photos.length; dlg.style.setProperty("--p", p.color);
+    const p = PRODUCTS[i]; seek(i);
+    shots = p.photos.length; tint(dlg, p);
     $("dbrand").textContent = [p.brand, p.who].filter(Boolean).join(", "); $("dname").textContent = p.name; $("dtext").textContent = p.text;
     $("dfacts").innerHTML = p.facts.map(f => `<li>${esc(f)}</li>`).join("");
     $("buy").href = `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
-    track.innerHTML = p.photos.map((f, k) => `<img src="${src(f, 1000)}" alt="${esc(p.name)}, фото ${k + 1}" draggable="false">`).join("");
+    track.innerHTML = p.photos.map((f, k) => `<figure><img src="${src(f, 1000)}" alt="${esc(p.name)}, фото ${k + 1}" draggable="false"></figure>`).join("");
     $("thumbs").innerHTML = p.photos.map((f, k) => `<button aria-label="Фото ${k + 1}"><img src="${src(f, 160)}" alt=""></button>`).join("");
     dlg.showModal(); dlg.scrollTop = 0; slide(0, true);
   };
@@ -161,7 +187,8 @@ dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:tr
   $("close").onclick = () => dlg.close();
   $("pp").onclick = () => slide(shot - 1); $("pn").onclick = () => slide(shot + 1);
   $("thumbs").onclick = e => { const b = e.target.closest("button"); if (b) slide([...$("thumbs").children].indexOf(b)); };
-  let wait; track.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(() => { shot = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 90); });
+  let wait; track.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(() => { if (Date.now() < hold) return; shot = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 90); });
+  track.addEventListener("pointerdown", () => hold = 0);
   addEventListener("keydown", e => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault();
     dlg.open ? slide(shot + d) : step(d);
