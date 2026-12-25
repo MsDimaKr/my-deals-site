@@ -1,28 +1,27 @@
-// Каталог. Один товар = один блок { ... }.
-// asin  - код товара из ссылки Amazon (amazon.com/dp/КОД)
-// type  - рисунок: sneaker, sock, crossbody, satchel, tote, backpack, briefs, jeans
-// photo - необязательно: имя файла из папки photos, например "falconi.jpg"
+// Пробный каталог: 5 товаров. Один товар = один блок { ... }.
+// asin   - код товара из ссылки Amazon США (amazon.com/dp/КОД)
+// color  - цвет фона, photos - имена фото на сервере Amazon, первое идёт на витрину
 const SHOP = { tag: "mywebsi046f70-20" };
 
 const PRODUCTS = [
-  { asin: "B0C4G1S7H3", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Сумка кросс-боди Bella Novelty", text: "Веганская кожа, карман на кнопке снаружи и три внутри. Ремешок снимается." },
-  { asin: "B0C8KJ1JXT", cat: "Обувь", who: "Мужчинам", type: "sneaker", name: "Кроссовки Falconi", text: "Гладкая кожа, тиснёный логотип и мягкая стелька. На шнуровке." },
-  { asin: "B0CLSSPC1Y", cat: "Одежда", who: "Мужчинам", type: "jeans", name: "Джинсы Straight High Stretch", text: "Прямой крой, посадка на талии. Мягкий деним, который хорошо тянется." },
-  { asin: "B0DLYZ4188", cat: "Сумки", who: "Женщинам", type: "satchel", name: "Сумка-сатчел Bianca", text: "Три отделения, съёмный кошелёк для мелочи и съёмный ремень." },
-  { asin: "B0BXBLVXM2", cat: "Носки и бельё", who: "Мужчинам", type: "sock", name: "Носки-невидимки, 12 пар", text: "Хлопковая смесь, мягкая подошва, отводят влагу. Под кроссовки и лоферы." },
-  { asin: "B097NMSHNF", cat: "Сумки", who: "Женщинам", type: "backpack", name: "Рюкзак Reyna с клапаном", text: "Искусственная кожа, клапан на магните, карманы внутри и снаружи." },
-  { asin: "B0CSRXQBRM", cat: "Обувь", who: "Мужчинам", type: "sneaker", name: "Кроссовки Picio", text: "Низкий спортивный силуэт, мягкий язычок и воротник. На каждый день." },
-  { asin: "B082PM15TL", cat: "Сумки", who: "Женщинам", type: "tote", name: "Мини-тоут Gabrianna", text: "Искусственная кожа, съёмный клатч на запястье и регулируемый ремень." },
-  { asin: "B0B4BDLH3G", cat: "Носки и бельё", who: "Мужчинам", type: "briefs", name: "Трусы Cotton Classics, 3 шт.", text: "Стопроцентный хлопок, высокая посадка и пояс с логотипом. Модель с 1981 года." },
-  { asin: "B0DBJ2NX5P", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Кросс-боди Havana Novelty", text: "Веганская кожа, снаружи два кармана на молнии и один открытый." },
-  { asin: "B0FCHQ44QN", cat: "Обувь", who: "Мужчинам", type: "sneaker", name: "Кроссовки Picio, под замшу", text: "Искусственная замша и текстиль, стелька из пены, логотип CK сбоку." },
-  { asin: "B09R8S6RGC", cat: "Сумки", who: "Женщинам", type: "satchel", name: "Сумка-сатчел Bubble Lamb", text: "Веганская кожа, три внутренних кармана, косметичка на молнии и ремень." },
-  { asin: "B0D5SZ2JFB", cat: "Носки и бельё", who: "Мужчинам", type: "sock", name: "Классические носки, 10 пар", text: "Тонкая хлопковая смесь, усиленная пятка. Под костюм и офисную обувь." },
-  { asin: "B0D4GGRZ4P", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Сумка кросс-боди Bella", text: "Веганская кожа, верх на молнии, регулируемый съёмный ремень." },
-  { asin: "B0BGVBWXST", cat: "Носки и бельё", who: "Мужчинам", type: "sock", name: "Спортивные носки, 12 пар", text: "Короткие, с дышащими вставками и мягкой подошвой." },
-  { asin: "B07KKXLWWM", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Кросс-боди Sonoma", text: "Искусственная кожа, верх на молнии и отделения внутри." },
-  { asin: "B0CXBZR36N", cat: "Носки и бельё", who: "Женщинам", type: "sock", name: "Женские носки, 6 пар", text: "Поддержка свода стопы, мягкая подошва, быстро отводят влагу." },
-  { asin: "B0BLFWSMX8", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Кросс-боди Reyna", text: "Веганская кожа, карман сзади и три кармана внутри." },
-  { asin: "B0F14SFDHG", cat: "Носки и бельё", who: "Мужчинам", type: "sock", name: "Высокие носки, 12 пар", text: "Мягкая подошва, отводят влагу. Для спорта и на каждый день." },
-  { asin: "B09XPJNRPN", cat: "Сумки", who: "Женщинам", type: "crossbody", name: "Кросс-боди Estelle", text: "Веганская кожа, съёмная косметичка на молнии и съёмный ремень." },
+  { asin: "B0DLYZ4188", brand: "Calvin Klein", who: "Женщинам", name: "Сумка Bianca", color: "#f2ae8c",
+    text: "Вместительная сумка на каждый день: всё лежит по своим местам.",
+    facts: ["Три отделения", "Веганская кожа", "Съёмный ремень и кошелёк для мелочи"],
+    photos: ["61zLHMNIclL", "61PzQZ-zQLL", "61QuxgGf+gL", "61beMxlYLEL", "51WZeIEQPUL"] },
+  { asin: "B0CLWNSL19", brand: "Columbia", who: "Мужчинам", name: "Ботинки Expeditionist Shield", color: "#c3cc86",
+    text: "Зимние ботинки для снега, слякоти и скользких троп.",
+    facts: ["Непромокаемые и дышащие", "Подкладка Omni-Heat отражает тепло", "Цепкая подошва Adapt Trax"],
+    photos: ["71dRs9ro2ML", "71ZJSNgcWyL", "614b9peoI+L", "71VGqO4XJML", "711N+x8Q1jL", "61raqJ1QSVL"] },
+  { asin: "B0CDC6LH5W", brand: "Garmin", who: "", name: "Часы Venu 3", color: "#8ec5f4",
+    text: "Умные часы, которые следят за сном, энергией и тренировками.",
+    facts: ["До 14 дней без зарядки", "Больше 30 видов спорта", "Звонки прямо с запястья"],
+    photos: ["51jJq4+8vOL", "51csM+t5vTL", "51opHf7PTVL", "51Au8IHWDQL", "41sRtenRRBL"] },
+  { asin: "B092MXJFNS", brand: "Contigo", who: "", name: "Бутылка Cortland Chill 2.0", color: "#cfb6ee",
+    text: "Холодная вода весь день, и ни капли в сумке.",
+    facts: ["Держит холод до 24 часов", "Пить можно одной рукой", "Кнопка блокируется, носик закрыт"],
+    photos: ["41sjgqPAd1L", "41l8nPMuY+L", "41qIsRv5D+L", "41UXVTBMG8L", "41eOM+s9v1L"] },
+  { asin: "B0C8KJ1JXT", brand: "Calvin Klein", who: "Мужчинам", name: "Кроссовки Falconi", color: "#ffd05c",
+    text: "Белые кожаные кроссовки, которые подходят почти ко всему.",
+    facts: ["Гладкая кожа", "Тиснёный логотип", "Мягкая стелька, шнуровка"],
+    photos: ["51p8c0On8KL", "61pYCpIhskL", "51t71iXTBuL", "61dunXXDqQL", "51znUB5F9HL", "619Pc9lHs2L"] },
 ];

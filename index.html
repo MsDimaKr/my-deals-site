@@ -2,114 +2,172 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Брендовые находки</title>
-<meta name="description" content="Каталог Calvin Klein: сумки, обувь, джинсы, носки и бельё со ссылками на Amazon.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d81e3f'/%3E%3Cpath d='M8 13h16l-1.5 12h-13zM12 13a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<meta name="description" content="Каталог брендовых товаров с Amazon США: листайте карусель, смотрите фото и переходите к покупке.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1719'/%3E%3Cpath d='M8 13h16l-1.5 12h-13zM12 13a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1d1518;--soft:#66565b;--red:#d81e3f;--deep:#a81230;--sun:#ffc83a}
+:root{color-scheme:light;--ink:#1b1719;--c:#f2ae8c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Golos Text",system-ui,Arial,sans-serif;overflow-x:clip}
-.band{padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
-a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-header{background:var(--sun);overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-weight:700}
-.top a{text-decoration:none;padding-block:10px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
-.hero div{padding-block:28px 64px}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:900;margin:0 0 16px;text-wrap:balance}
-.hero p{font-size:18px;max-width:30em;margin:0 0 26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
-.btn:hover{background:var(--deep)}
-.hero svg{display:block;width:100%;height:auto}
-.ad{background:#fff3cf;font-size:14px}.ad p{margin:0;padding-block:12px}
-.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:36px 22px}
-h2{font-size:30px;line-height:1.1;margin:0;font-weight:900}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#f5eeee;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 22px;padding:0 0 64px;margin:0;list-style:none}
-#list li{display:flex;flex-direction:column}
-.pic{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--g)}
-.pic svg,.pic img{width:100%;height:100%;display:block}.pic img{object-fit:contain;background:#fff;padding:14px}
-.pic svg{padding:11%;transition:transform .25s}.pic:hover svg{transform:scale(1.05) rotate(-2deg)}
-.who{color:var(--soft);font-size:14px;margin:12px 0 2px}
-h3{font-size:18px;line-height:1.25;margin:0 0 6px}
-#list p.t{margin:0 0 14px;color:var(--soft);font-size:15px}
-#list .btn{margin-top:auto;min-height:46px;padding:0 12px}
-footer{background:var(--ink);color:#f6ecee;font-size:15px}footer .in{padding-block:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}footer p{margin:0 0 10px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero div{padding-block:10px 14px}footer .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}h3{font-size:16px}#list p.t{font-size:14px}#list .btn{font-size:14px;padding:0 6px;white-space:nowrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html,body{margin:0;height:100%}
+body{background:var(--c);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,Arial,sans-serif;transition:background-color .5s;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.page{min-height:max(100dvh,620px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:0 max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;min-height:64px;font-weight:700}
+h1{margin:0;text-align:center;font-weight:900;font-size:clamp(44px,11vw,150px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+#stage{position:relative;margin:clamp(14px,3vh,32px) calc(-1*max(4vw,16px)) 0;min-height:280px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage.drag{cursor:grabbing}
+.card{position:absolute;left:50%;top:50%;height:min(92%,520px);aspect-ratio:1;max-width:72vw;max-height:72vw;margin:0;padding:0;border:0;border-radius:28px;background:#fff;overflow:hidden;will-change:transform}
+.card img{width:100%;height:100%;object-fit:contain;padding:9%;display:block;pointer-events:none}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;max-width:760px;width:100%;margin:18px auto 0;text-align:center}
+.info h2{margin:0 0 12px;font-size:clamp(20px,2.4vw,28px);line-height:1.15;min-height:1.15em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#40373b}
+.arr{width:52px;height:52px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
+.arr:hover{background:var(--ink);color:#fff}
+.arr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+footer{font-size:13px;line-height:1.4;text-align:center;max-width:900px;margin:18px auto 14px}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--p);color:var(--ink)}
+dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.view{min-height:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:auto;padding:76px max(4vw,16px) 32px}
+.close{position:fixed;z-index:2;top:12px;right:max(3vw,14px)}
+.frame{position:relative}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;background:#fff}
+#track::-webkit-scrollbar{display:none}
+#track img{flex:0 0 100%;width:100%;height:min(66vh,620px);object-fit:contain;padding:5%;scroll-snap-align:center;scroll-snap-stop:always}
+.frame .arr{position:absolute;top:50%;margin-top:-26px;background:#f1ecee}.frame .arr:hover{background:var(--ink)}
+#pp{left:14px}#pn{right:14px}
+#num{position:absolute;right:18px;top:16px;margin:0;padding:4px 12px;border-radius:14px;background:#f1ecee;font-size:14px;font-weight:500}
+#thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#thumbs button{width:72px;height:72px;padding:5px;border:0;border-radius:14px;background:#fff;opacity:.65}
+#thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px var(--ink)}
+#thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.say p{margin:0 0 14px;font-size:18px}.say .b{font-weight:700;margin-bottom:6px}
+.say h2{margin:0 0 16px;font-size:clamp(30px,4vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.say ul{margin:0 0 26px;padding:0;list-style:none}.say li{padding:11px 0;border-top:1.5px solid rgb(27 23 25/.22);font-weight:500}
+.buy .btn{width:100%;min-height:60px;font-size:19px}.buy small{display:block;margin-top:10px;font-size:13px}
+@media(max-width:800px){
+  .page{grid-template-rows:auto auto 82vw auto auto;align-content:space-between}h1{font-size:13vw}#stage{margin-top:0}.info h2{min-height:2.3em;display:grid;align-items:end}
+  .view{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;padding:72px 16px 0}
+  #track img{height:min(46vh,92vw)}#thumbs{margin-top:10px;gap:8px;flex-wrap:nowrap}#thumbs button{width:auto;flex:0 1 60px;height:56px}
+  .say h2{margin-bottom:10px}.say p{font-size:16px;margin-bottom:10px}.say ul{margin-bottom:8px}.say li{padding:8px 0}
+  .buy{position:sticky;bottom:0;background:var(--p);padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="crossbody" viewBox="0 0 200 200"><path d="M42 96C40 10 160 10 158 96" fill="none" stroke="var(--b)" stroke-width="7"/><rect x="26" y="84" width="148" height="96" rx="18" fill="var(--a)"/><path d="M174 104v58a18 18 0 0 1-18 18H60c70-6 100-30 114-76z" fill="var(--b)"/><path d="M26 102a18 18 0 0 1 18-18h112a18 18 0 0 1 18 18v14c-40 22-108 22-148 0z" fill="var(--a)"/><path d="M26 116c40 22 108 22 148 0" fill="none" stroke="var(--b)" stroke-width="4"/><circle cx="100" cy="132" r="9" fill="#ffd982"/><path d="M42 92h84" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="satchel" viewBox="0 0 200 200"><path d="M66 78C64 22 136 22 134 78" fill="none" stroke="var(--b)" stroke-width="10"/><path d="M36 74h128l18 98a10 10 0 0 1-10 12H28a10 10 0 0 1-10-12z" fill="var(--a)"/><path d="M164 74l18 98a10 10 0 0 1-10 12h-66c40-20 56-60 58-110z" fill="var(--b)"/><path d="M32 96h136" stroke="#fff" stroke-opacity=".45" stroke-width="4"/><rect x="60" y="66" width="12" height="26" rx="4" fill="#ffd982"/><rect x="128" y="66" width="12" height="26" rx="4" fill="#ffd982"/><path d="M70 184V112M130 184V112" stroke="var(--b)" stroke-width="3"/></symbol>
-<symbol id="tote" viewBox="0 0 200 200"><path d="M70 84V52a30 30 0 0 1 60 0v32" fill="none" stroke="var(--b)" stroke-width="9"/><path d="M44 78h112l-8 98a10 10 0 0 1-10 8H62a10 10 0 0 1-10-8z" fill="var(--a)"/><path d="M156 78l-8 98a10 10 0 0 1-10 8H96c36-20 50-60 52-106z" fill="var(--b)"/><path d="M48 78h104" stroke="#fff" stroke-opacity=".5" stroke-width="5"/><circle cx="70" cy="92" r="5" fill="#ffd982"/><circle cx="130" cy="92" r="5" fill="#ffd982"/></symbol>
-<symbol id="backpack" viewBox="0 0 200 200"><path d="M84 32a16 16 0 0 1 32 0" fill="none" stroke="var(--b)" stroke-width="8"/><path d="M44 80q0-50 56-50t56 50v88a16 16 0 0 1-16 16H60a16 16 0 0 1-16-16z" fill="var(--a)"/><path d="M156 90v78a16 16 0 0 1-16 16H92c40-16 60-46 64-94z" fill="var(--b)"/><path d="M44 80q0-50 56-50t56 50v22q-56 34-112 0z" fill="var(--a)"/><path d="M44 102q56 34 112 0" fill="none" stroke="var(--b)" stroke-width="4"/><rect x="90" y="106" width="20" height="26" rx="5" fill="#ffd982"/><path d="M62 72q4-24 30-27" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></symbol>
-<symbol id="sneaker" viewBox="0 0 200 200"><path d="M18 74c12 8 30 6 42-8 20 24 44 38 82 44 26 4 42 14 42 36H18c-6-24-6-50 0-72z" fill="var(--a)"/><path d="M18 74c12 8 30 6 42-8l12 13c-6 30-26 44-58 46-1-18 0-36 4-51z" fill="var(--b)"/><path d="M138 109c-6 12-6 24-2 37h48c0-22-16-32-46-37z" fill="var(--b)" opacity=".55"/><path d="M12 142h174c4 0 5 22-6 22H20c-10 0-10-22-8-22z" fill="#fff"/><path d="M12 154h175" stroke="var(--b)" stroke-width="3"/><path d="M76 96l14-13M92 105l13-14M109 112l11-14" stroke="#fff" stroke-width="6" stroke-linecap="round"/></symbol>
-<symbol id="sock" viewBox="0 0 200 200"><path d="M112 22h48v82c0 14-6 22-16 30l-40 36c-12 11-30 10-39-1s-7-27 6-36l41-29z" fill="var(--b)"/><path d="M68 34h50v82c0 14-6 22-16 30l-40 34c-12 11-30 10-39-1s-7-27 6-36l39-29z" fill="var(--a)"/><path d="M68 34h50v18H68z" fill="#fff"/><path d="M68 66h50M68 78h50" stroke="#fff" stroke-width="5" stroke-opacity=".75"/><path d="M118 104v12c0 14-6 22-16 30l-6 5c-12-18-2-42 22-47z" fill="var(--b)"/><path d="M29 143c14 2 24 16 22 42-10 3-22 1-28-6-9-11-7-27 6-36z" fill="var(--b)"/></symbol>
-<symbol id="briefs" viewBox="0 0 200 200"><path d="M24 52h152l-6 54c-30 4-48 20-52 52H82c-4-32-22-48-52-52z" fill="var(--a)"/><path d="M176 52l-6 54c-30 4-48 20-52 52h-18c4-50 30-80 70-106z" fill="var(--b)" opacity=".6"/><path d="M22 44h156v22H22z" fill="#fff"/><path d="M22 66h156" stroke="var(--b)" stroke-width="3"/><path d="M84 68c0 40 6 60 16 88M116 68c0 40-6 60-16 88" fill="none" stroke="var(--b)" stroke-width="4"/></symbol>
-<symbol id="jeans" viewBox="0 0 200 200"><path d="M52 20h96l14 164h-44L100 82 82 184H38z" fill="var(--a)"/><path d="M148 20l14 164h-44L100 82c24-10 40-30 48-62z" fill="var(--b)"/><path d="M51 20h98l1 16H50z" fill="var(--b)"/><path d="M100 36v40M56 40c2 18 12 26 28 26M144 40c-2 18-12 26-28 26" fill="none" stroke="#ffc83a" stroke-width="3"/><circle cx="100" cy="28" r="5" fill="#ffc83a"/><path d="M37 172h46M117 172h46" stroke="#ffc83a" stroke-width="3"/></symbol>
-</defs></svg>
+<div class="page">
+  <header><span>Брендовые находки</span><span id="pos"></span></header>
+  <h1 id="brand" aria-live="polite">Calvin Klein</h1>
+  <div id="stage" role="group" aria-label="Карусель товаров"></div>
+  <div class="info">
+    <button class="arr" id="prev" aria-label="Предыдущий товар"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><h2 id="name"></h2><button class="btn" id="open">Смотреть фото</button></div>
+    <button class="arr" id="next" aria-label="Следующий товар"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <footer>Партнёрские ссылки: с покупки мы получаем комиссию, цена для вас не меняется. As an Amazon Associate I earn from qualifying purchases. Независимый каталог, названия брендов принадлежат их владельцам.</footer>
+</div>
 
-<header class="band"><div class="in">
-  <div class="top"><span>Брендовые находки</span><a href="#catalog">Каталог</a></div>
-  <div class="hero">
-    <div><h1>Calvin Klein с Amazon в одном каталоге</h1>
-    <p>Сумки, кроссовки, джинсы, носки и бельё. Выбирайте здесь, а цену и размер смотрите сразу на Amazon.</p>
-    <a class="btn" href="#catalog">Смотреть товары</a></div>
-    <svg viewBox="0 0 640 430" role="img" aria-label="Открытая посылка с сумкой, рюкзаком, джинсами и кроссовками">
-      <circle cx="330" cy="250" r="240" fill="#ffdc7c"/>
-      <path d="M150 225h340l-26-60H176z" fill="#8a5426"/>
-      <g style="--a:#3f63a8;--b:#2a477f"><use href="#jeans" x="142" y="28" width="230" height="230" transform="rotate(-10 250 140)"/></g>
-      <g style="--a:#1f7a70;--b:#125a53"><use href="#backpack" x="272" y="14" width="220" height="220" transform="rotate(8 380 120)"/></g>
-      <g style="--a:#d81e3f;--b:#a81230"><use href="#satchel" x="214" y="76" width="200" height="200" transform="rotate(-4 310 170)"/></g>
-      <path d="M150 225h340v205H150z" fill="#d99a55"/><path d="M400 225h90v205H350c40-50 54-120 50-205z" fill="#c27f3c"/>
-      <path d="M150 225l-74 56 30 26 74-48zM490 225l74 56-30 26-74-48z" fill="#e8b173"/>
-      <path d="M296 225h48v205h-48z" fill="#f3cf9d"/>
-      <g style="--a:#fff;--b:#d81e3f"><use href="#sneaker" x="20" y="262" width="190" height="190"/></g>
-      <g style="--a:#7b4bb3;--b:#5b3190"><use href="#crossbody" x="468" y="272" width="150" height="150"/></g>
-    </svg>
-  </div></div>
-</header>
-<div class="band ad"><div class="in"><p>Ссылки на этом сайте партнёрские: с покупки мы получаем комиссию, а цена для вас не меняется. As an Amazon Associate I earn from qualifying purchases.</p></div></div>
-
-<main class="band" id="catalog"><div class="in">
-  <div class="tools"><h2>Все товары</h2><div class="chips" id="chips" role="group" aria-label="Категории"></div></div>
-  <ul id="list"></ul>
-  <noscript><p>Чтобы увидеть каталог, включите JavaScript.</p></noscript>
-</div></main>
-
-<footer class="band"><div class="in">
-  <div><p><b>Брендовые находки</b></p><p>Товары продаёт и доставляет Amazon или продавцы на его площадке. Перед покупкой проверьте цену, размер, продавца и доставку в Израиль.</p></div>
-  <div><p>Рисунки в каталоге условные. Цвет и точный вид смотрите на странице товара.</p><p>Это независимый каталог. Calvin Klein и Amazon - товарные знаки своих владельцев.</p></div>
-</div></footer>
+<dialog id="dlg" aria-labelledby="dname">
+  <button class="arr close" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="view">
+    <div>
+      <div class="frame"><div id="track" tabindex="0" aria-label="Фотографии товара"></div><p id="num"></p>
+        <button class="arr" id="pp" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arr" id="pn" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div id="thumbs"></div>
+    </div>
+    <div class="say"><p class="b" id="dbrand"></p><h2 id="dname"></h2><p id="dtext"></p><ul id="dfacts"></ul>
+      <div class="buy"><a class="btn" id="buy" target="_blank" rel="sponsored noopener">Купить на Amazon</a><small>Цена, размеры и доставка указаны на странице Amazon.</small></div></div>
+  </div>
+</dialog>
 
 <script src="products.js"></script>
 <script>
 {
-  const COLORS = [["#d81e3f","#a81230","#ffe0dc"],["#1f7a70","#125a53","#d5f0e6"],["#3f63a8","#2a477f","#dde8ff"],["#7b4bb3","#5b3190","#ecdffb"],["#e8792b","#b9560f","#ffe8c9"],["#35302f","#171414","#ffe08a"]];
+  const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const list = document.getElementById("list"), chips = document.getElementById("chips");
-  const cats = ["Все", ...new Set(PRODUCTS.map(p => p.cat))];
-  const link = p => `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
-  const show = cat => {
-    chips.innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
-    list.innerHTML = PRODUCTS.map((p, i) => {
-      if (cat !== "Все" && p.cat !== cat) return "";
-      const [a, b, g] = COLORS[i % COLORS.length], at = `href="${link(p)}" target="_blank" rel="sponsored noopener"`;
-      const pic = p.photo ? `<img src="photos/${esc(p.photo)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="#${esc(p.type)}"/></svg>`;
-      return `<li><a class="pic" ${at} tabindex="-1" aria-hidden="true" style="--a:${a};--b:${b};--g:${g}">${pic}</a><p class="who">${esc(p.who)}</p><h3>${esc(p.name)}</h3><p class="t">${esc(p.text)}</p><a class="btn" ${at} aria-label="Купить на Amazon: ${esc(p.name)}">Купить на Amazon</a></li>`;
-    }).join("");
+  const src = (id, size) => (window.PHOTOS && window.PHOTOS[id]) || `https://m.media-amazon.com/images/I/${encodeURIComponent(id)}._AC_SL${size}_.jpg`;
+  const N = PRODUCTS.length, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  // Витрина: бесконечная 3D-карусель с пружиной
+  const stage = $("stage");
+  stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.brand + ", " + p.name)}: смотреть фото"><img src="${src(p.photos[0], 800)}" alt="" draggable="false"></button>`).join("");
+  const cards = [...stage.children];
+  let pos = 0, goal = 0, speed = 0, busy = false, current = -1;
+  const paint = () => {
+    const w = cards[0].offsetWidth;
+    cards.forEach((c, i) => {
+      const o = mod(i - pos + N / 2, N) - N / 2, a = Math.abs(o);
+      c.style.transform = `translate(-50%,-50%) perspective(1400px) translateX(${(o * 1.13 + Math.sign(o) * Math.max(0, a - 1) * .22) * w}px) translateZ(${-Math.min(a, 2) * 190}px) rotateY(${Math.max(-1.2, Math.min(1.2, -o)) * 34}deg)`;
+      c.style.zIndex = 100 - Math.round(a * 10);
+      c.style.opacity = Math.max(0, Math.min(1, (N / 2 - a) * 2));
+    });
+    const now = mod(Math.round(pos), N);
+    if (now !== current) {
+      current = now; const p = PRODUCTS[now];
+      $("brand").textContent = p.brand; $("name").textContent = p.name; $("pos").textContent = `${now + 1} из ${N}`;
+      document.body.style.setProperty("--c", p.color);
+      cards.forEach((c, i) => c.tabIndex = i === now ? 0 : -1);
+    }
   };
-  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(b.dataset.c); chips.querySelector("[aria-pressed=true]").focus(); } });
-  show("Все");
+  const tick = () => {
+    speed = (speed + (goal - pos) * .055) * .77; pos += speed;
+    if (calm || Math.abs(goal - pos) + Math.abs(speed) < .0008) { pos = goal; speed = 0; busy = false; paint(); return; }
+    paint(); requestAnimationFrame(tick);
+  };
+  const to = g => { goal = g; if (!busy) { busy = true; requestAnimationFrame(tick); } };
+  const step = d => to(Math.round(goal) + d);
+  $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+
+  let grab = null, moved = false;
+  stage.addEventListener("pointerdown", e => { if (e.button) return; grab = { x: e.clientX, from: goal, last: e.clientX, v: 0 }; moved = false; });
+  addEventListener("pointermove", e => {
+    if (!grab) return; const dx = e.clientX - grab.x;
+    if (Math.abs(dx) > 7) { moved = true; stage.classList.add("drag"); }
+    grab.v = e.clientX - grab.last; grab.last = e.clientX;
+    if (moved) to(grab.from - dx / (cards[0].offsetWidth * 1.13));
+  });
+  const drop = () => { if (!grab) return; if (moved) { const flick = Math.abs(grab.v) > 6 ? -Math.sign(grab.v) * .35 : 0; to(Math.round(goal + flick)); } grab = null; stage.classList.remove("drag"); };
+  addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+  stage.addEventListener("click", e => { const c = e.target.closest(".card"); if (c && !moved) open(+c.dataset.i); moved = false; });
+  let wheel = 0;
+  stage.addEventListener("wheel", e => { if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; e.preventDefault(); if (Date.now() - wheel > 350 && Math.abs(e.deltaX) > 12) { wheel = Date.now(); step(Math.sign(e.deltaX)); } }, { passive: false });
+
+  // Карточка товара: карусель фото и кнопка покупки
+  const dlg = $("dlg"), track = $("track"); let shot = 0, shots = 0;
+  const mark = () => {
+    $("num").textContent = `${shot + 1} / ${shots}`;
+    [...$("thumbs").children].forEach((b, i) => b.setAttribute("aria-current", i === shot));
+  };
+  const slide = (i, jump) => { shot = mod(i, shots); track.scrollTo({ left: shot * track.clientWidth, behavior: jump || calm ? "instant" : "smooth" }); mark(); };
+  const open = i => {
+    const p = PRODUCTS[i]; let d = mod(i - goal, N); if (d > N / 2) d -= N; to(Math.round(goal + d));
+    shots = p.photos.length; dlg.style.setProperty("--p", p.color);
+    $("dbrand").textContent = [p.brand, p.who].filter(Boolean).join(", "); $("dname").textContent = p.name; $("dtext").textContent = p.text;
+    $("dfacts").innerHTML = p.facts.map(f => `<li>${esc(f)}</li>`).join("");
+    $("buy").href = `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
+    track.innerHTML = p.photos.map((f, k) => `<img src="${src(f, 1000)}" alt="${esc(p.name)}, фото ${k + 1}" draggable="false">`).join("");
+    $("thumbs").innerHTML = p.photos.map((f, k) => `<button aria-label="Фото ${k + 1}"><img src="${src(f, 160)}" alt=""></button>`).join("");
+    dlg.showModal(); dlg.scrollTop = 0; slide(0, true);
+  };
+  $("open").onclick = () => open(current);
+  $("close").onclick = () => dlg.close();
+  $("pp").onclick = () => slide(shot - 1); $("pn").onclick = () => slide(shot + 1);
+  $("thumbs").onclick = e => { const b = e.target.closest("button"); if (b) slide([...$("thumbs").children].indexOf(b)); };
+  let wait; track.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(() => { shot = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 90); });
+  addEventListener("keydown", e => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault();
+    dlg.open ? slide(shot + d) : step(d);
+  });
+  addEventListener("resize", () => { paint(); if (dlg.open) slide(shot, true); });
+  paint();
 }
 </script>
 </body>
