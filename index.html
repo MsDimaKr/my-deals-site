@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calvin Klein на Amazon</title>
-<meta name="description" content="Сумки, обувь и бельё Calvin Klein с Amazon США: листайте карусель, смотрите фото и переходите к покупке.">
+<meta name="description" content="Сумки, обувь, бельё и одежда Calvin Klein с Amazon США: листайте карусель, смотрите фото и переходите к покупке.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1719'/%3E%3Cpath d='M8 13h16l-1.5 12h-13zM12 13a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,13 +18,19 @@ html,body{margin:0;height:100%}
 body{color:var(--ink);font:15px/1.5 "Golos Text",system-ui,Arial,sans-serif;overflow-x:clip;background:#efeeec}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.page{min-height:max(100dvh,600px);display:grid;grid-template-rows:auto minmax(250px,1fr) auto auto;transition:--wall .8s,--floor .8s;
+.page{min-height:max(100dvh,600px);display:grid;grid-template-rows:auto auto minmax(250px,1fr) auto auto;transition:--wall .8s,--floor .8s;
   background:radial-gradient(60% 46% at 50% 40%,rgb(255 255 255/.85),transparent),linear-gradient(var(--wall) 0 52%,var(--floor) 74%,var(--wall))}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--side);min-height:76px}
 header b{font:400 clamp(17px,1.7vw,23px)/1 var(--title);letter-spacing:.16em;text-transform:uppercase}
 header span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#cats{display:flex;justify-content:safe center;gap:4px;padding:0 var(--side);overflow-x:auto;scrollbar-width:none}
+#cats::-webkit-scrollbar{display:none}
+#cats button{flex:none;min-height:44px;padding:0 14px;color:var(--soft);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+#cats button[aria-pressed=true]{color:var(--ink);border-color:#ff9900}
+#cats sup{margin-left:4px;font-size:11px;line-height:0}
 #stage{container-type:size;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #stage.drag{cursor:grabbing}
+.card[hidden]{display:none}
 .card{position:absolute;left:50%;bottom:7%;width:min(48cqw,94cqh,600px);aspect-ratio:1.08;transform-origin:50% 100%;mix-blend-mode:multiply;will-change:transform}
 .card img{position:relative;mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
 .card::before{content:"";position:absolute;left:17%;right:17%;bottom:-4%;height:10%;background:radial-gradient(50% 50%,rgb(40 36 32/.3),transparent)}
@@ -79,8 +85,10 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
 .buy .btn{width:100%;min-height:66px;font-size:18px;padding:7px 7px 7px 30px}.buy .btn i{width:52px;height:52px}.buy small{display:block;margin-top:12px;font-size:13px;color:var(--soft)}
 .close{position:fixed;z-index:2;top:20px;right:24px;background:#fff}
 @media(max-width:820px){
-  header{min-height:62px;grid-template-columns:1fr auto}header span:first-child{display:none}header b{font-size:16px;letter-spacing:.09em}
+  #cats{padding:0 6px}#cats button{padding:0 11px}
+  header{min-height:56px;grid-template-columns:1fr auto}header span:first-child{display:none}header b{font-size:16px;letter-spacing:.09em}
   .card{width:min(84cqw,90cqh);bottom:11%}
+  #hues,#dhues{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}#hues{margin-inline:calc(var(--side)*-1);padding-inline:var(--side)}#hues>*,#dhues>*{flex:none}
   .info{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px;padding-bottom:22px}.info>div:first-child{grid-column:1/-1;min-height:212px}.cost b{font-size:26px}.hues{gap:6px;margin-top:8px}.hues button{font-size:14px;padding-right:12px;gap:7px}.hues button::before{width:28px;height:28px}h1{font-size:32px}.info #about{font-size:15px;margin-top:8px}
   .btn{padding-left:22px;gap:10px}.arr{width:54px;height:54px}
   .view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
@@ -92,11 +100,13 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   .buy{position:sticky;bottom:0;background:#fff;margin-top:auto;padding:10px 0 max(14px,env(safe-area-inset-bottom))}.buy .btn{min-height:60px}.buy .btn i{width:46px;height:46px}.buy small{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:760px) and (max-height:700px){.info>div:first-child{min-height:168px}.info #about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 </style>
 </head>
 <body>
 <div class="page" id="page">
-  <header><span>Сумки, обувь, бельё</span><b>Calvin Klein на Amazon</b><span id="pos"></span></header>
+  <header><span>Amazon США</span><b>Calvin Klein на Amazon</b><span id="pos"></span></header>
+  <nav id="cats" aria-label="Разделы"></nav>
   <div id="stage" role="group" aria-label="Карусель товаров"></div>
   <div class="info">
     <div aria-live="polite"><p id="brand"></p><h1 id="name"></h1><p class="cost" id="price"></p><div class="hues" id="hues" role="group" aria-label="Цвет"></div><p id="about"></p></div>
@@ -121,45 +131,49 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
 {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const src = (id, size) => (window.PHOTOS && window.PHOTOS[id]) || `https://m.media-amazon.com/images/I/${encodeURIComponent(id)}._AC_SL${size}_.jpg`;
-  const N = PRODUCTS.length, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const src = (id, size) => (window.PHOTOS && window.PHOTOS[id]) || (id.includes("/") && id) || `https://m.media-amazon.com/images/I/${encodeURIComponent(id)}._AC_SL${size}_.jpg`;
+  let list = PRODUCTS.map((p, i) => i), N = list.length; // номера товаров выбранного раздела
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const mod = (a, n) => ((a % n) + n) % n;
 
   // Выбранный цвет каждого товара; у товара в одном цвете выбирать нечего
   const pick = PRODUCTS.map(() => 0);
   const view = i => { const p = PRODUCTS[i]; return p.colors ? { ...p, ...p.colors[pick[i]] } : p; };
+  const show = box => { const b = box.querySelector("[aria-pressed=true]"); if (b) box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; };
   const hues = i => (PRODUCTS[i].colors || []).map((c, k) => `<button aria-pressed="${k === pick[i]}" style="--a:${esc(c.dot[0])};--b:${esc(c.dot[1])}">${esc(c.color)}</button>`).join("");
 
   // Витрина: бесконечная 3D-карусель с пружиной
   const stage = $("stage");
-  stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.name)}: смотреть фото"><img src="${src(view(i).photos[0], 800)}" alt="" draggable="false"></button>`).join("");
+  stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.name)}: смотреть фото"><img alt="" draggable="false"></button>`).join("");
   const cards = [...stage.children];
   const usd = n => "$" + (n % 1 ? n.toFixed(2) : n);
   const cost = p => p.price || p.about ? `<b>${usd(p.price || p.about)}*</b>` : "<b><i>Цена на Amazon</i></b>";
   const GAP = .92;
   const tint = (el, p) => { el.style.setProperty("--wall", p.wall); el.style.setProperty("--floor", p.floor); };
-  $("dots").innerHTML = PRODUCTS.map(p => `<button aria-label="${esc(p.name)}"></button>`).join("");
+  const face = i => { const f = view(i).photos[0], im = cards[i].firstChild; if (im.dataset.f !== f) { im.dataset.f = f; im.src = src(f, 800); } };
   let pos = 0, goal = 0, speed = 0, busy = false, current = -1;
   const tell = () => {
     const p = view(current);
     $("brand").textContent = p.who; $("name").textContent = p.name; $("price").innerHTML = cost(p) + (p.price || p.about ? "<small>* цена может меняться</small>" : "");
-    $("hues").innerHTML = hues(current); $("about").textContent = `${p.text} ${p.facts.join(". ")}.`; $("pos").textContent = `${current + 1} / ${N}`;
+    $("hues").innerHTML = hues(current); show($("hues")); $("about").textContent = `${p.text} ${p.facts.join(". ")}.`; $("pos").textContent = `${list.indexOf(current) + 1} / ${N}`;
     tint($("page"), p);
   };
   const paint = () => {
-    const w = cards[0].offsetWidth;
-    cards.forEach((c, i) => {
-      const o = mod(i - pos + N / 2, N) - N / 2, a = Math.abs(o), side = Math.sign(o);
+    const w = cards[list[0]].offsetWidth;
+    list.forEach((i, k) => {
+      const c = cards[i], o = mod(k - pos + N / 2, N) - N / 2, a = Math.abs(o), side = Math.sign(o);
+      c.style.visibility = a < 4 ? "" : "hidden"; if (a >= 4) return;
+      face(i);
       const x = side * (Math.min(a, 1) * GAP + Math.max(0, a - 1) * .7) * w;
       c.style.transform = `translateX(-50%) translateX(${x}px) perspective(1400px) rotateY(${-side * Math.min(a, 1) * 24}deg) scale(${1 - .42 * Math.min(a, 1) - .08 * Math.max(0, a - 1)})`;
       c.style.zIndex = 100 - Math.round(a * 10);
       c.style.opacity = Math.max(0, Math.min(1, (N / 2 - a) * 2));
     });
-    const now = mod(Math.round(pos), N);
+    const at = mod(Math.round(pos), N), now = list[at];
     if (now !== current) {
       current = now; tell();
       for (const id of ["brand", "name", "price", "hues", "about"]) { const t = $(id); t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
-      [...$("dots").children].forEach((d, k) => d.setAttribute("aria-current", k === now));
+      [...$("dots").children].forEach((d, k) => d.setAttribute("aria-current", k === at));
       cards.forEach((c, i) => c.tabIndex = i === now ? 0 : -1);
     }
   };
@@ -178,7 +192,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
     if (!grab) return; const dx = e.clientX - grab.x;
     if (Math.abs(dx) > 7) { moved = true; stage.classList.add("drag"); }
     grab.v = e.clientX - grab.last; grab.last = e.clientX;
-    if (moved) to(grab.from - dx / (cards[0].offsetWidth * GAP));
+    if (moved) to(grab.from - dx / (cards[list[0]].offsetWidth * GAP));
   });
   const drop = () => { if (!grab) return; if (moved) { const flick = Math.abs(grab.v) > 6 ? -Math.sign(grab.v) * .35 : 0; to(Math.round(goal + flick)); } grab = null; stage.classList.remove("drag"); };
   addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
@@ -194,22 +208,22 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   };
   let hold = 0;
   const slide = (i, jump) => { jump ||= i < 0 || i >= shots; hold = Date.now() + (jump ? 150 : 900); shot = mod(i, shots); track.scrollTo({ left: shot * track.clientWidth, behavior: jump || calm ? "instant" : "smooth" }); mark(); };
-  const seek = i => { let d = mod(i - goal, N); if (d > N / 2) d -= N; to(Math.round(goal + d)); };
-  $("dots").onclick = e => { const b = e.target.closest("button"); if (b) seek([...$("dots").children].indexOf(b)); };
+  const seek = i => { let d = mod(list.indexOf(i) - goal, N); if (d > N / 2) d -= N; to(Math.round(goal + d)); };
+  $("dots").onclick = e => { const b = e.target.closest("button"); if (b) seek(list[[...$("dots").children].indexOf(b)]); };
   const fill = i => {
     const p = view(i), what = p.color ? `${p.name}, ${p.color.toLowerCase()}` : p.name;
     shots = p.photos.length; tint(dlg, p);
-    $("dbrand").textContent = "Calvin Klein, " + p.who.toLowerCase(); $("dprice").innerHTML = cost(p); $("dhues").innerHTML = hues(i); $("dname").textContent = p.name; $("dtext").textContent = p.text;
+    $("dbrand").textContent = "Calvin Klein, " + p.who.toLowerCase(); $("dprice").innerHTML = cost(p); $("dhues").innerHTML = hues(i); show($("dhues")); $("dname").textContent = p.name; $("dtext").textContent = p.text;
     $("dfacts").innerHTML = p.facts.map(f => `<li>${esc(f)}</li>`).join("");
     $("buy").href = `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
-    track.innerHTML = p.photos.map((f, k) => `<figure><img src="${src(f, 1000)}" alt="${esc(what)}, фото ${k + 1}" draggable="false"></figure>`).join("");
-    $("thumbs").innerHTML = p.photos.map((f, k) => `<button aria-label="Фото ${k + 1}"><img src="${src(f, 160)}" alt=""></button>`).join("");
+    track.innerHTML = p.photos.map((f, k) => `<figure><img data-f="${esc(f)}" src="${src(f, 1000)}" alt="${esc(what)}, фото ${k + 1}" draggable="false"></figure>`).join("");
+    $("thumbs").innerHTML = p.photos.map((f, k) => `<button aria-label="Фото ${k + 1}"><img data-f="${esc(f)}" src="${src(f, 160)}" alt=""></button>`).join("");
     slide(0, true);
   };
   let shown = 0;
   const open = i => { shown = i; seek(i); dlg.showModal(); dlg.scrollTop = 0; fill(i); };
   const recolor = (i, k, box) => {
-    pick[i] = k; cards[i].firstChild.src = src(view(i).photos[0], 800);
+    pick[i] = k; face(i);
     if (i === current) tell();
     if (dlg.open) fill(i);
     box.children[k].focus();
@@ -228,7 +242,19 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   });
   new ResizeObserver(() => paint()).observe(stage);
   addEventListener("resize", () => { paint(); if (dlg.open) slide(shot, true); });
-  paint();
+
+  // Разделы каталога
+  const cats = ["Все", ...new Set(PRODUCTS.map(p => p.cat))], inCat = c => PRODUCTS.flatMap((p, i) => c === "Все" || p.cat === c ? [i] : []);
+  const choose = c => {
+    list = inCat(c); N = list.length; pos = goal = speed = 0; current = -1;
+    cards.forEach((el, i) => el.hidden = !list.includes(i));
+    $("dots").innerHTML = list.map(i => `<button aria-label="${esc(PRODUCTS[i].name)}"></button>`).join("");
+    [...$("cats").children].forEach((b, k) => b.setAttribute("aria-pressed", cats[k] === c));
+    paint();
+  };
+  $("cats").innerHTML = cats.map(c => `<button>${esc(c)}<sup>${inCat(c).length}</sup></button>`).join("");
+  $("cats").onclick = e => { const b = e.target.closest("button"); if (b) { choose(cats[[...$("cats").children].indexOf(b)]); b.scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "instant" : "smooth" }); } };
+  choose("Все");
 }
 </script>
 </body>
