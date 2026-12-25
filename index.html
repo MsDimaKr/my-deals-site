@@ -135,7 +135,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.name)}: смотреть фото"><img src="${src(view(i).photos[0], 800)}" alt="" draggable="false"></button>`).join("");
   const cards = [...stage.children];
   const usd = n => "$" + (n % 1 ? n.toFixed(2) : n);
-  const cost = p => p.price ? `<b>${usd(p.price)}*</b>` : p.about ? `<b><i>около</i> ${usd(p.about)}*</b>` : "<b><i>Цена на Amazon</i></b>";
+  const cost = p => p.price || p.about ? `<b>${usd(p.price || p.about)}*</b>` : "<b><i>Цена на Amazon</i></b>";
   const GAP = .92;
   const tint = (el, p) => { el.style.setProperty("--wall", p.wall); el.style.setProperty("--floor", p.floor); };
   $("dots").innerHTML = PRODUCTS.map(p => `<button aria-label="${esc(p.name)}"></button>`).join("");
