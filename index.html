@@ -31,6 +31,7 @@ header span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .info{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(18px,3vw,44px);align-items:end;padding:0 var(--side) 24px}
 .info p{margin:0 0 6px;color:var(--soft)}
 h1{margin:0;font:400 clamp(34px,4.6vw,72px)/1.04 var(--title);letter-spacing:-.015em;text-wrap:balance}
+.info #about{margin:12px 0 0;font-size:16px;color:var(--ink);max-width:44em;text-wrap:pretty}
 .swap{animation:rise .6s cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s}
 @media(hover:hover){.btn:hover{background:#45423f}}
@@ -68,7 +69,7 @@ dialog[open] #track{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes zoom{
 @media(max-width:820px){
   header{min-height:62px;grid-template-columns:1fr auto}header span:first-child{display:none}header b{font-size:16px}
   .card{width:min(84vw,50vh);bottom:13%}
-  .info{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px;padding-bottom:22px}.info>div:first-child{grid-column:1/-1;min-height:104px}h1{font-size:36px}
+  .info{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px;padding-bottom:22px}.info>div:first-child{grid-column:1/-1;min-height:182px}h1{font-size:32px}.info #about{font-size:15px;margin-top:8px}
   .btn{min-height:52px}.arr{width:52px;height:52px}
   .view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .frame{position:relative;height:56dvh;min-height:320px}#track figure{padding:56px 26px 84px}
@@ -86,7 +87,7 @@ dialog[open] #track{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes zoom{
   <header><span>Amazon США</span><b>Брендовые находки</b><span id="pos"></span></header>
   <div id="stage" role="group" aria-label="Карусель товаров"></div>
   <div class="info">
-    <div aria-live="polite"><p id="brand"></p><h1 id="name"></h1></div>
+    <div aria-live="polite"><p id="brand"></p><h1 id="name"></h1><p id="about"></p></div>
     <button class="btn" id="open">Смотреть фото</button>
     <div class="arrs"><button class="arr" id="prev" aria-label="Предыдущий товар"><svg viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button><button class="arr" id="next" aria-label="Следующий товар"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
   </div>
@@ -132,8 +133,8 @@ dialog[open] #track{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes zoom{
     const now = mod(Math.round(pos), N);
     if (now !== current) {
       current = now; const p = PRODUCTS[now];
-      $("brand").textContent = [p.brand, p.who].filter(Boolean).join(", "); $("name").textContent = p.name; $("pos").textContent = `${now + 1} / ${N}`;
-      for (const id of ["brand", "name"]) { const t = $(id); t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
+      $("brand").textContent = [p.brand, p.who].filter(Boolean).join(", "); $("name").textContent = p.name; $("about").textContent = `${p.text} ${p.facts.join(". ")}.`; $("pos").textContent = `${now + 1} / ${N}`;
+      for (const id of ["brand", "name", "about"]) { const t = $(id); t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
       tint($("page"), p); [...$("dots").children].forEach((d, k) => d.setAttribute("aria-current", k === now));
       cards.forEach((c, i) => c.tabIndex = i === now ? 0 : -1);
     }
