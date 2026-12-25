@@ -216,7 +216,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
     shots = p.photos.length; tint(dlg, p);
     $("dbrand").textContent = "Calvin Klein, " + p.who.toLowerCase(); $("dprice").innerHTML = cost(p); $("note").textContent = (p.price || p.about ? "* Цена может меняться. Точная цена, размеры" : "Размеры") + " и доставка указаны на Amazon."; $("dhues").innerHTML = hues(i); show($("dhues")); $("dname").textContent = p.name; $("dtext").textContent = p.text;
     $("dfacts").innerHTML = p.facts.map(f => `<li>${esc(f)}</li>`).join("");
-    $("buy").href = `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
+    $("buy").href = p.link || `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
     track.innerHTML = p.photos.map((f, k) => `<figure><img data-f="${esc(f)}" src="${src(f, 1000)}" alt="${esc(what)}, фото ${k + 1}" draggable="false"></figure>`).join("");
     $("thumbs").innerHTML = p.photos.map((f, k) => `<button aria-label="Фото ${k + 1}"><img data-f="${esc(f)}" src="${src(f, 160)}" alt=""></button>`).join("");
     slide(0, true);
