@@ -101,6 +101,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:760px) and (max-height:700px){.info>div:first-child{min-height:168px}.info #about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+.cost:empty{display:none}
 </style>
 </head>
 <body>
@@ -122,7 +123,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
     <div class="frame"><div id="track" tabindex="0" aria-label="Фотографии товара"></div><div id="thumbs"></div>
       <div class="nav"><p id="num"></p><button class="arr" id="pp" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button><button class="arr" id="pn" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div></div>
     <div class="say"><p id="dbrand"></p><h2 id="dname"></h2><p class="cost" id="dprice"></p><div class="hues" id="dhues" role="group" aria-label="Цвет"></div><p id="dtext"></p><ul id="dfacts"></ul>
-      <div class="buy"><a class="btn" id="buy" target="_blank" rel="sponsored noopener">Купить на Amazon<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.5H6.2zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg></i></a><small>* Цена может меняться. Точная цена, размеры и доставка указаны на Amazon.</small></div></div>
+      <div class="buy"><a class="btn" id="buy" target="_blank" rel="sponsored noopener">Купить на Amazon<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.5H6.2zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg></i></a><small id="note">* Цена может меняться. Точная цена, размеры и доставка указаны на Amazon.</small></div></div>
   </div>
 </dialog>
 
@@ -147,7 +148,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   stage.innerHTML = PRODUCTS.map((p, i) => `<button class="card" data-i="${i}" aria-label="${esc(p.name)}: смотреть фото"><img alt="" draggable="false"></button>`).join("");
   const cards = [...stage.children];
   const usd = n => "$" + (n % 1 ? n.toFixed(2) : n);
-  const cost = p => p.price || p.about ? `<b>${usd(p.price || p.about)}*</b>` : "<b><i>Цена на Amazon</i></b>";
+  const cost = p => p.price || p.about ? `<b>${usd(p.price || p.about)}*</b>` : "";
   const GAP = .92;
   const tint = (el, p) => { el.style.setProperty("--wall", p.wall); el.style.setProperty("--floor", p.floor); };
   const face = i => { const f = view(i).photos[0], im = cards[i].firstChild; if (im.dataset.f !== f) { im.dataset.f = f; im.src = src(f, 800); } };
@@ -213,7 +214,7 @@ dialog[open] #track img{animation:zoom .8s cubic-bezier(.2,.7,.2,1)}@keyframes z
   const fill = i => {
     const p = view(i), what = p.color ? `${p.name}, ${p.color.toLowerCase()}` : p.name;
     shots = p.photos.length; tint(dlg, p);
-    $("dbrand").textContent = "Calvin Klein, " + p.who.toLowerCase(); $("dprice").innerHTML = cost(p); $("dhues").innerHTML = hues(i); show($("dhues")); $("dname").textContent = p.name; $("dtext").textContent = p.text;
+    $("dbrand").textContent = "Calvin Klein, " + p.who.toLowerCase(); $("dprice").innerHTML = cost(p); $("note").textContent = (p.price || p.about ? "* Цена может меняться. Точная цена, размеры" : "Размеры") + " и доставка указаны на Amazon."; $("dhues").innerHTML = hues(i); show($("dhues")); $("dname").textContent = p.name; $("dtext").textContent = p.text;
     $("dfacts").innerHTML = p.facts.map(f => `<li>${esc(f)}</li>`).join("");
     $("buy").href = `https://www.amazon.com/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(SHOP.tag)}`;
     track.innerHTML = p.photos.map((f, k) => `<figure><img data-f="${esc(f)}" src="${src(f, 1000)}" alt="${esc(what)}, фото ${k + 1}" draggable="false"></figure>`).join("");

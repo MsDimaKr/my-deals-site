@@ -1,6 +1,6 @@
 // Каталог Calvin Klein. Один товар = один блок { ... }.
 // asin   - код товара из ссылки Amazon США (amazon.com/dp/КОД)
-// price  - цена на Amazon на 25.12.2026; about - примерная обычная цена в магазинах США; нет ни того, ни другого - цена ещё не вписана
+// price  - цена на Amazon на 25.12.2026; about - примерная обычная цена (у цвета без своей цены - цена другого цвета той же модели); нет ни того, ни другого - цена не показывается
 // colors - если товар есть в нескольких цветах: у каждого цвета свой код, цена, фото; dot - краски кружка
 // wall, floor - светлый и тёмный тон студии
 // photos - имена фото на сервере Amazon или файлы из папки photos, первое идёт на витрину
@@ -25,10 +25,10 @@ const PRODUCTS = [
     { color: "Карамель", dot: ["#b8703f", "#b8703f"], asin: "B0D4GGRZ4P", about: 158, wall: "#f3ebe8", floor: "#e2d1cb",
       facts: ["Веганская кожа", "Верх на молнии", "Ремень снимается и регулируется"],
       photos: ["81LXvy2Q6WL", "71foLdWAD1L", "713ULnhP7aL", "811i0cTl8xL", "71kD-3blG1L"] },
-    { color: "Голубой", dot: ["#9fb2c6", "#9fb2c6"], asin: "B0FXH1MQMB", wall: "#ebeef1", floor: "#d2d9df",
+    { color: "Голубой", dot: ["#9fb2c6", "#9fb2c6"], asin: "B0FXH1MQMB", about: 158, wall: "#ebeef1", floor: "#d2d9df",
       facts: ["Веганская кожа", "Карман на кнопке снаружи, три внутри", "Ремень снимается и регулируется"],
       photos: ["41MPMSLG5aL", "41x00NRynXL", "41A50GEq+2L", "51UcyNLoA4L", "51BNahFl12L"] },
-    { color: "Мини-узор", dot: ["#46352d", "#b08a68"], asin: "B0FDY1JKRZ", wall: "#f1ece7", floor: "#dfd5cb",
+    { color: "Мини-узор", dot: ["#46352d", "#b08a68"], asin: "B0FDY1JKRZ", about: 158, wall: "#f1ece7", floor: "#dfd5cb",
       facts: ["Веганская кожа", "Карман на кнопке снаружи, три внутри", "Ремень снимается и регулируется"],
       photos: ["photos/51-0.webp", "photos/51-4.webp", "photos/51-2.webp", "photos/51-1.webp", "photos/51-3.webp"] },
   ] },
@@ -39,7 +39,7 @@ const PRODUCTS = [
     { color: "Светлый", dot: ["#efece5", "#efece5"], asin: "B0C8KJ1JXT", about: 110, wall: "#eceae7", floor: "#d3cfca",
       facts: ["Гладкая кожа", "Тиснёный логотип", "Мягкая стелька, шнуровка"],
       photos: ["51p8c0On8KL", "61pYCpIhskL", "51t71iXTBuL", "61dunXXDqQL", "51znUB5F9HL", "619Pc9lHs2L"] },
-    { color: "Чёрный", dot: ["#2b2827", "#ffffff"], asin: "B0C8KHQQP1", wall: "#eceae7", floor: "#d3cfca",
+    { color: "Чёрный", dot: ["#2b2827", "#ffffff"], asin: "B0C8KHQQP1", about: 110, wall: "#eceae7", floor: "#d3cfca",
       facts: ["Гладкая кожа", "Тиснёный логотип", "Мягкая стелька, белая подошва"],
       photos: ["61pK+WxmLzL", "71iKl-XE9rL", "61xU9DYjkmL", "71dvxbSFi1L", "61dxsooxNlL", "61RQ1kmmIOL"] },
   ] },
@@ -75,10 +75,10 @@ const PRODUCTS = [
     { color: "Карамель", dot: ["#b8703f", "#b8703f"], asin: "B0DBJ2NX5P", about: 138, wall: "#f1ece7", floor: "#dfd5cb",
       facts: ["Веганская кожа", "Два кармана на молнии снаружи", "Ещё один открытый карман и два внутри"],
       photos: ["61hXWYIlqPL", "612jWsT2ReL", "61kX3pPupIL", "61ERZNLCw4L"] },
-    { color: "Чёрный", dot: ["#2b2827", "#2b2827"], asin: "B0DBJ3PL83", wall: "#eceae7", floor: "#d3cfca",
+    { color: "Чёрный", dot: ["#2b2827", "#2b2827"], asin: "B0DBJ3PL83", about: 138, wall: "#eceae7", floor: "#d3cfca",
       facts: ["Веганская кожа", "Два кармана на молнии снаружи", "Ещё один открытый карман и два внутри"],
       photos: ["71MnpC8Iw0L", "71Y3ET+PgKL", "71dwjuoCMFL", "71DcnvMBBuL"] },
-    { color: "Узор CK", dot: ["#46352d", "#b08a68"], asin: "B0DBJ1GRYC", wall: "#f1ece7", floor: "#dfd5cb",
+    { color: "Узор CK", dot: ["#46352d", "#b08a68"], asin: "B0DBJ1GRYC", about: 138, wall: "#f1ece7", floor: "#dfd5cb",
       facts: ["Прочный материал с узором CK", "Два кармана на молнии снаружи", "Ещё один открытый карман и два внутри"],
       photos: ["71-RW4TKrdL", "71ztBoQL8tL", "61O1DOiUp1L", "61asVS2mBEL"] },
   ] },
@@ -111,7 +111,7 @@ const PRODUCTS = [
     { color: "Чёрный", dot: ["#2b2827", "#2b2827"], asin: "B097NMSHNF", about: 168, wall: "#ebeef1", floor: "#d2d9df",
       facts: ["Искусственная кожа", "Клапан на магните", "Карманы внутри и снаружи"],
       photos: ["710w5EJaP-L", "61D-g5RIYRL", "61Oty5ZHsFL", "61OkpuG84qL"] },
-    { color: "Узор CK", dot: ["#46352d", "#b08a68"], asin: "B0BW4WD34Y", wall: "#f1ece7", floor: "#dfd5cb",
+    { color: "Узор CK", dot: ["#46352d", "#b08a68"], asin: "B0BW4WD34Y", about: 168, wall: "#f1ece7", floor: "#dfd5cb",
       facts: ["Прочный материал с узором CK", "Четыре кармана на молнии снаружи", "Три отделения"],
       photos: ["71nid4lk84L", "71AMiz884kL", "71W50JLTc9L"] },
   ] },
@@ -122,7 +122,7 @@ const PRODUCTS = [
     { color: "Узор CK", dot: ["#46352d", "#b08a68"], asin: "B09R8S6RGC", about: 178, wall: "#f1ece7", floor: "#dfd5cb",
       facts: ["Веганская кожа", "Три кармана и отделение на молнии", "Ремень через плечо"],
       photos: ["81fBfr-OQNL", "71neFzStWcL", "81l00zSP86L", "81t5krGM1nL", "81P24G-KQaL"] },
-    { color: "Чёрный", dot: ["#2b2827", "#2b2827"], asin: "B07YBRFFS4", wall: "#eceae7", floor: "#d3cfca",
+    { color: "Чёрный", dot: ["#2b2827", "#2b2827"], asin: "B07YBRFFS4", about: 178, wall: "#eceae7", floor: "#d3cfca",
       facts: ["Веганская кожа", "Три кармана и отделение на молнии", "Ремень через плечо"],
       photos: ["71BOFVkl7dL", "81lTFxLiiqL"] },
   ] },
